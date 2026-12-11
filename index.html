@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Peça sabores do Nordeste para retirada na unidade mais próxima.">
+    <meta name="theme-color" content="#f5f1ea">
+    <link rel="icon" href="data:,">
+    <title>Raízes do Nordeste | Peça e retire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#cardapio" data-view-link="menu" aria-label="Raízes do Nordeste — início"><span
+                    class="brand-mark" aria-hidden="true">R</span><span><strong>Raízes</strong><small>do
+                        Nordeste</small></span></a>
+            <button class="unit-picker" id="unitPicker" type="button" aria-haspopup="dialog"><span><small>Retirada
+                        em</small><strong id="unitLabel">Recife · Casa Amarela</strong></span><span
+                    aria-hidden="true">⌄</span></button>
+            <nav class="main-nav" aria-label="Navegação principal"><button type="button" data-view-link="menu"
+                    aria-current="page">Cardápio</button><button type="button"
+                    data-view-link="orders">Pedidos</button><button type="button"
+                    data-view-link="loyalty">Fidelidade</button><button type="button"
+                    data-view-link="about">Sobre</button></nav>
+            <div class="header-actions"><button class="icon-button" id="loginButton" type="button"><span
+                        aria-hidden="true">○</span><span class="desktop-only"
+                        id="loginLabel">Entrar</span></button><button class="cart-button" id="cartButton" type="button"
+                    aria-haspopup="dialog"><span aria-hidden="true">□</span><span class="desktop-only">Cesta</span><b
+                        id="cartCount">0</b></button></div>
+        </div>
+    </header>
+    <button class="mobile-unit-bar" id="unitPickerMobile" type="button" aria-haspopup="dialog"><span><small>Retirada
+                em</small><strong id="unitLabelMobile">Recife · Casa Amarela</strong></span><span
+            aria-hidden="true">Alterar</span></button>
+
+    <main id="conteudo" tabindex="-1">
+        <div class="app-view" data-view="menu">
+            <section class="hero bg-pattern">
+                <div class="container hero-grid">
+                    <div>
+                        <p class="eyebrow">CAFÉ DA MANHÃ DO NOSSO JEITO</p>
+                        <h1>Sabor de casa,<br><em>pronto para você.</em></h1>
+                        <p class="hero-copy">Escolha seus favoritos, acompanhe o preparo e retire sem fila na unidade
+                            selecionada.
+                        </p><a class="button button-primary" href="#cardapio">Ver cardápio</a>
+                    </div>
+                    <aside class="hero-card" aria-label="Destaque da unidade"><span class="tag">Especial da casa</span>
+                        <div class="food-illustration" role="img" aria-label="Representação de cuscuz com queijo">CUSCUZ
+                        </div>
+                        <strong>Cuscuz com queijo coalho</strong>
+                        <p>Feito na hora, quentinho e com manteiga de garrafa.</p>
+                    </aside>
+                </div>
+            </section>
+            <section class="menu-section" id="cardapio">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CARDÁPIO DA UNIDADE</p>
+                            <h2>O que vai pedir hoje?</h2>
+                            <p class="unit-status" id="unitStatus"></p>
+                        </div><label class="search-field"><span class="sr-only">Buscar no cardápio</span><input
+                                id="searchInput" type="search" placeholder="Buscar no cardápio" autocomplete="off"><span
+                                aria-hidden="true">⌕</span></label>
+                    </div>
+                    <div class="category-list" id="categoryList" aria-label="Categorias do cardápio"></div>
+                    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+                </div>
+            </section>
+        </div>
+
+        <section class="app-view page-section" data-view="orders" hidden>
+            <div class="container narrow">
+                <div class="page-heading">
+                    <p class="eyebrow">SEUS PEDIDOS</p>
+                    <h1 class="page-title">Acompanhe cada etapa</h1>
+                    <p>O status é atualizado desde a confirmação do pagamento até a retirada.</p>
+                </div>
+                <div id="orderContent"></div>
+            </div>
+        </section>
+        <section class="app-view page-section" data-view="loyalty" hidden>
+            <div class="container">
+                <div class="page-heading">
+                    <p class="eyebrow">CLUBE RAÍZES</p>
+                    <h1 class="page-title">Seu carinho volta em sabores</h1>
+                    <p>Consulte pontos, histórico e recompensas disponíveis.</p>
+                </div>
+                <div class="loyalty-layout">
+                    <article class="points-card">
+                        <p>Saldo disponível</p><strong id="pointsBalance">320</strong><span>pontos</span>
+                        <div class="progress-track"><i style="width:64%"></i></div><small>Faltam 180 pontos para a
+                            próxima
+                            categoria.</small>
+                    </article>
+                    <div>
+                        <h2 class="content-title">Recompensas</h2>
+                        <div class="reward-grid" id="rewardGrid"></div>
+                    </div>
+                </div>
+                <section class="history-card">
+                    <h2 class="content-title">Histórico de pontos</h2>
+                    <div class="history-list">
+                        <p><span>Pedido #RDN-1042</span><strong>+ 28 pontos</strong></p>
+                        <p><span>Recompensa resgatada</span><strong>− 120 pontos</strong></p>
+                        <p><span>Pedido #RDN-1018</span><strong>+ 34 pontos</strong></p>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <section class="app-view about-view" data-view="about" hidden>
+            <section class="about-hero bg-pattern">
+                <div class="container about-hero-grid">
+                    <div>
+                        <p class="eyebrow">NOSSA HISTÓRIA</p>
+                        <h1 class="page-title">Da mesa de Dona Francisca para <em>tantas outras mesas.</em></h1>
+                        <p class="about-lead">A Raízes do Nordeste nasceu em Recife com um propósito simples e cheio de
+                            significado:
+                            tornar a culinária nordestina parte da rotina urbana, sem perder o afeto, a qualidade e a
+                            identidade de
+                            onde ela veio.</p>
+                    </div>
+                    <aside class="origin-card"><span class="tag">Onde tudo começou</span><strong>Recife</strong>
+                        <p>Uma pequena unidade familiar, aberta há pouco mais de seis anos em um bairro tradicional da
+                            cidade.</p>
+                        <div class="origin-detail"><span>Dona Francisca</span><small>e seus dois filhos</small></div>
+                    </aside>
+                </div>
+            </section>
+            <section class="story-section">
+                <div class="container story-grid">
+                    <div class="story-marker" aria-hidden="true"><span>CAFÉ</span><span>CUSCUZ</span><span>AFETO</span>
+                    </div>
+                    <article class="story-copy">
+                        <p class="eyebrow">O COMEÇO</p>
+                        <h2>Uma história feita no calor da cozinha</h2>
+                        <p>O cheiro de cuscuz quente, café passado na hora e manteiga de garrafa ainda ocupa o salão da
+                            primeira
+                            unidade. Foi ali que Dona Francisca e seus dois filhos transformaram receitas familiares em
+                            um negócio
+                            próximo, acolhedor e preparado para o ritmo da cidade.</p>
+                        <p>Trabalhadores a caminho do expediente, famílias reunidas nos fins de semana e clientes em
+                            busca de uma
+                            refeição rápida encontraram o mesmo cuidado em tapiocas, cuscuz recheado, bolo de macaxeira,
+                            sucos
+                            regionais e cafés da manhã completos.</p>
+                        <blockquote>“Crescer, para nós, é levar o sabor do Nordeste mais longe sem deixar as nossas
+                            raízes para
+                            trás.”</blockquote>
+                    </article>
+                </div>
+            </section>
+            <section class="values-section">
+                <div class="container">
+                    <div class="section-intro">
+                        <p class="eyebrow">O QUE NOS MOVE</p>
+                        <h2>Tradição presente. Futuro em construção.</h2>
+                        <p>A expansão trouxe novos desafios operacionais, tecnológicos e organizacionais. A resposta da
+                            rede é
+                            crescer com coerência: usar tecnologia para aproximar, organizar e servir melhor.</p>
+                    </div>
+                    <div class="about-values">
+                        <article><span>01</span>
+                            <h3>Identidade em cada receita</h3>
+                            <p>Valorizamos sabores regionais e o jeito nordestino de receber, com respeito às
+                                particularidades de cada
+                                lugar.</p>
+                        </article>
+                        <article><span>02</span>
+                            <h3>Rapidez com cuidado</h3>
+                            <p>Levamos comida de verdade para o cotidiano urbano, combinando agilidade, qualidade e uma
+                                experiência
+                                acolhedora.</p>
+                        </article>
+                        <article><span>03</span>
+                            <h3>Crescimento com propósito</h3>
+                            <p>Tecnologia e organização ajudam a rede a ganhar escala, mantendo transparência e
+                                consistência em cada
+                                unidade.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="about-closing">
+                <div class="container closing-grid">
+                    <div>
+                        <p class="eyebrow">RAÍZES QUE SE ESPALHAM</p>
+                        <h2>Do primeiro salão para novas cidades</h2>
+                        <p>Hoje, a Raízes do Nordeste está presente em capitais e cidades do interior do Brasil. Cada
+                            nova unidade
+                            amplia uma história que continua sendo contada à mesa.</p>
+                    </div><button class="button button-primary" type="button" data-view-link="menu">Conhecer o
+                        cardápio</button>
+                </div>
+            </section>
+        </section>
+        <section class="app-view page-section" data-view="operations" hidden>
+            <div class="container">
+                <div class="page-heading">
+                    <p class="eyebrow">AMBIENTE OPERACIONAL CONCEITUAL</p>
+                    <h1 class="page-title">Uma operação, uma visão</h1>
+                    <p>Fila da cozinha, indicadores e auditoria simulados. Em produção, o acesso seria restrito a
+                        colaboradores autorizados.</p>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Visão operacional"><button type="button" role="tab"
+                        aria-selected="true" data-ops-tab="kitchen">Cozinha</button><button type="button" role="tab"
+                        aria-selected="false" data-ops-tab="manager">Gerência</button></div>
+                <div id="operationsContent"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div><a class="brand footer-brand" href="#cardapio" data-view-link="menu"><span class="brand-mark"
+                        aria-hidden="true">R</span><span><strong>Raízes</strong><small>do Nordeste</small></span></a>
+                <p>Comida que acolhe, tecnologia que aproxima.</p>
+            </div>
+            <div><strong>Conheça</strong><button type="button" data-view-link="about">Nossa história</button><button
+                    type="button" id="privacyButton">Privacidade e consentimento</button></div>
+            <div>
+                <p class="footer-note">Protótipo acadêmico. Dados e pagamentos são simulados.</p>
+                <a id="operationsAccess" href="#/operacao" data-view-link="operations">Acesso operacional —
+                    demonstração</a>
+            </div>
+        </div>
+    </footer>
+    <nav class="mobile-nav" aria-label="Navegação móvel"><button type="button" data-view-link="menu"
+            aria-current="page"><span aria-hidden="true">⌂</span>Cardápio</button><button type="button"
+            data-view-link="orders"><span aria-hidden="true">≡</span>Pedidos</button><button type="button"
+            data-view-link="loyalty"><span aria-hidden="true">☆</span>Fidelidade</button><button type="button"
+            data-view-link="about"><span aria-hidden="true">R</span>Sobre</button></nav>
+    <div class="cart-dock" id="cartDock" hidden><button type="button" id="cartDockButton"><span><b id="cartDockCount">0
+                    itens</b><small>Ver cesta</small></span><strong id="cartDockTotal">R$ 0,00</strong></button></div>
+    <aside class="privacy-banner" id="privacyBanner" aria-label="Aviso de privacidade">
+        <div><strong>Sua privacidade é ingrediente obrigatório.</strong>
+            <p>Usamos armazenamento essencial para manter sua cesta. Personalização e comunicação são opcionais.</p>
+        </div>
+        <div><button class="button button-secondary" type="button" id="privacyCustomize">Personalizar</button><button
+                class="button button-primary" type="button" id="privacyEssential">Usar só o essencial</button></div>
+    </aside>
+
+    <dialog class="modal" id="unitDialog" aria-labelledby="unitTitle">
+        <form method="dialog" class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">ONDE VOCÊ ESTÁ?</p>
+                    <h2 id="unitTitle">Escolha a unidade</h2>
+                </div><button class="close-button" type="button" data-close="unitDialog" aria-label="Fechar">×</button>
+            </div>
+            <p class="modal-copy">O cardápio e a disponibilidade mudam conforme a unidade.</p>
+            <div class="unit-list" id="unitList"></div>
+        </form>
+    </dialog>
+    <dialog class="modal" id="authDialog" aria-labelledby="authTitle">
+        <form class="modal-card form-stack" id="authForm">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow" id="authEyebrow">BEM-VINDO DE VOLTA</p>
+                    <h2 id="authTitle">Entrar na sua conta</h2>
+                </div><button class="close-button" type="button" data-close="authDialog" aria-label="Fechar">×</button>
+            </div>
+            <p class="modal-copy">Acesso demonstrativo: nenhum dado é enviado a servidores.</p><label id="authNameField"
+                hidden>Nome<input type="text" name="name" autocomplete="name"
+                    placeholder="Como devemos chamar você?"></label><label>E-mail<input type="email" name="email"
+                    required autocomplete="email" placeholder="voce@exemplo.com"></label><label>Senha<input
+                    type="password" name="password" required minlength="6" autocomplete="current-password"
+                    placeholder="Mínimo de 6 caracteres"></label><button class="button button-primary full"
+                type="submit" id="authSubmit">Entrar</button><button class="text-button" type="button"
+                id="authModeButton">Criar cadastro</button><button class="text-button" type="button"
+                id="recoverButton">Simular recuperação de acesso</button>
+        </form>
+    </dialog>
+    <dialog class="modal" id="productDialog" aria-labelledby="productTitle">
+        <div class="modal-card product-modal" id="productContent"></div>
+    </dialog>
+    <dialog class="modal side-modal" id="cartDialog" aria-labelledby="cartTitle">
+        <div class="modal-card cart-panel">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">SEU PEDIDO</p>
+                    <h2 id="cartTitle">Cesta</h2>
+                </div><button class="close-button" type="button" data-close="cartDialog" aria-label="Fechar">×</button>
+            </div>
+            <div id="cartContent"></div>
+        </div>
+    </dialog>
+    <dialog class="modal" id="checkoutDialog" aria-labelledby="checkoutTitle">
+        <div class="modal-card checkout-card">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">RETIRADA NA UNIDADE</p>
+                    <h2 id="checkoutTitle">Finalizar pedido</h2>
+                </div><button class="close-button" type="button" data-close="checkoutDialog"
+                    aria-label="Fechar">×</button>
+            </div>
+            <div class="stepper" aria-label="Progresso"><span class="active">1. Identificação</span><span>2.
+                    Revisão</span><span>3. Pagamento</span></div>
+            <div id="checkoutContent" aria-live="polite"></div>
+        </div>
+    </dialog>
+    <dialog class="modal" id="privacyDialog" aria-labelledby="privacyTitle">
+        <form class="modal-card form-stack" id="privacyForm">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">LGPD E PRIVACIDADE</p>
+                    <h2 id="privacyTitle">Suas escolhas, sempre claras</h2>
+                </div><button class="close-button" type="button" data-close="privacyDialog"
+                    aria-label="Fechar">×</button>
+            </div>
+            <p class="modal-copy">O armazenamento essencial mantém a cesta e protege o fluxo do pedido. As opções abaixo
+                são
+                independentes e podem ser revogadas.</p>
+            <div class="consent-row">
+                <div><strong>Funcionamento essencial</strong>
+                    <p>Cesta, unidade, autenticação simulada e pedido.</p>
+                </div><input type="checkbox" checked disabled aria-label="Funcionamento essencial, sempre ativo">
+            </div><label class="consent-row"><span><strong>Personalização</strong><small>Usar histórico simulado para
+                        ordenar
+                        ofertas relevantes.</small></span><input type="checkbox" name="personalization"></label><label
+                class="consent-row"><span><strong>Comunicações e campanhas</strong><small>Receber promoções simuladas.
+                        Desmarcado por padrão.</small></span><input type="checkbox" name="marketing"></label>
+            <details>
+                <summary>Como tratamos os dados</summary>
+                <p>Coletamos apenas os dados demonstrativos necessários. Este protótipo não envia informações a
+                    terceiros; dados
+                    locais podem ser removidos a qualquer momento. Em produção, acessos sensíveis devem ser auditados e
+                    dados
+                    analíticos anonimizados.</p>
+            </details><button class="button button-primary full" type="submit">Salvar preferências</button><button
+                class="button button-secondary full" type="button" id="clearDataButton">Apagar dados locais do
+                protótipo</button>
+        </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/main.js?v=7"></script>
+</body>
+
+</html>
