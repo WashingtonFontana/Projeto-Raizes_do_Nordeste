@@ -1,3 +1,4 @@
+/* Variáveis compartilhadas de cor, sombra, borda e largura que mantêm a identidade visual. */
 :root {
     --bg: #f5f1ea;
     --bg-deep: #ede8de;
@@ -15,6 +16,7 @@
     --container: 1160px;
 }
 
+/* Base do layout. Padroniza o cálculo de dimensões e a tipografia dos elementos. */
 * {
     box-sizing: border-box;
 }
@@ -48,6 +50,7 @@ a {
     color: inherit;
 }
 
+/* Mostra o foco de teclado, mantém textos acessíveis e revela o atalho para o conteúdo ao focá-lo. */
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -80,11 +83,13 @@ a {
     top: 1rem;
 }
 
+/* Centraliza as páginas e preserva margens em diferentes tamanhos de tela. */
 .container {
     width: min(calc(100% - 2rem), var(--container));
     margin-inline: auto;
 }
 
+/* Mantém o cabeçalho no topo e organiza a marca e os controles de compra. */
 .site-header {
     position: sticky;
     top: 0;
@@ -140,6 +145,7 @@ a {
     text-transform: uppercase;
 }
 
+/* Apresenta a escolha de unidade no cabeçalho quando há espaço. */
 .unit-picker {
     display: none;
     align-items: center;
@@ -166,6 +172,7 @@ a {
     font-size: .8rem;
 }
 
+/* Agrupa os atalhos de conta e cesta, com um contador em destaque. */
 .header-actions {
     display: flex;
     align-items: center;
@@ -206,6 +213,7 @@ a {
     display: none;
 }
 
+/* Aplica o fundo da abertura e define o espaçamento e a hierarquia tipográfica da apresentação. */
 .bg-pattern {
     background-image: radial-gradient(circle at 15% 20%, var(--sage-glow), transparent 45%), radial-gradient(circle at 85% 80%, var(--sage-glow), transparent 45%);
 }
@@ -256,6 +264,7 @@ h2 {
     font-size: 1.05rem;
 }
 
+/* Define a aparência dos controles reutilizáveis e realça a ação principal. */
 .button {
     min-height: 48px;
     display: inline-flex;
@@ -281,6 +290,7 @@ h2 {
     box-shadow: 0 8px 20px -8px rgba(107, 143, 113, .5);
 }
 
+/* Estiliza a recomendação de produto e a ilustração da abertura. */
 .hero-card {
     display: none;
     padding: 1.25rem;
@@ -326,6 +336,7 @@ h2 {
     letter-spacing: .2em;
 }
 
+/* Organiza o título do cardápio, o campo de busca e seu ícone. */
 .menu-section {
     padding: 3.5rem 0 6rem;
 }
@@ -358,6 +369,7 @@ h2 {
     transform: translateY(-50%);
 }
 
+/* Permite rolar as categorias horizontalmente e destaca o filtro ativo. */
 .category-list {
     display: flex;
     gap: .5rem;
@@ -387,6 +399,7 @@ h2 {
     border-color: var(--accent);
 }
 
+/* Define a grade de produtos, a apresentação dos cartões e o botão de adicionar. */
 .product-grid {
     display: grid;
     gap: 1rem;
@@ -465,6 +478,7 @@ h2 {
     font-size: 1.25rem;
 }
 
+/* Fixa o resumo da cesta no layout móvel. */
 .cart-dock {
     position: fixed;
     inset: auto 1rem 1rem;
@@ -494,6 +508,7 @@ h2 {
     color: rgba(255, 255, 255, .75);
 }
 
+/* Posiciona o aviso temporário e alterna sua transição com a classe visible. */
 .toast {
     position: fixed;
     right: 1rem;
@@ -516,6 +531,7 @@ h2 {
 }
 
 @media (min-width: 700px) {
+    /* Em telas médias, amplia as margens e distribui apresentação e produtos em colunas. */
     .container {
         width: min(calc(100% - 3rem), var(--container));
     }
@@ -551,6 +567,7 @@ h2 {
 }
 
 @media (min-width: 1024px) {
+    /* No desktop, amplia a abertura, usa três colunas de produtos e oculta o atalho móvel da cesta. */
     .hero {
         min-height: 610px;
         display: grid;
@@ -578,7 +595,7 @@ h2 {
         display: none !important;
     }
 }
-
+/* Respeita a preferência de movimento reduzido na rolagem, nas animações e nas transições. */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -592,11 +609,12 @@ h2 {
     }
 }
 
-/* Complete application surfaces */
+/* Garante que as telas e os controles ocultos pela aplicação permaneçam fora do layout. */
 [hidden] {
     display: none !important;
 }
 
+/* Define os controles de navegação do cabeçalho e a barra móvel de seleção da unidade. */
 .main-nav {
     display: none;
     align-items: center;
@@ -656,6 +674,7 @@ h2 {
     background: var(--sage-glow);
 }
 
+/* Mostra a situação da unidade e diferencia visualmente produtos indisponíveis. */
 .unit-status {
     margin: .6rem 0 0;
     color: var(--fg-light);
@@ -687,6 +706,7 @@ h2 {
     cursor: not-allowed;
 }
 
+/* Padroniza o espaçamento e os títulos das páginas internas. */
 .page-section {
     min-height: 70vh;
     padding: 4rem 0 7rem;
@@ -719,6 +739,7 @@ h2 {
     font-size: 2rem;
 }
 
+/* Organiza a mensagem e a ação sugerida quando uma lista está vazia. */
 .empty-state {
     padding: 3rem 1.5rem;
     text-align: center;
@@ -737,6 +758,7 @@ h2 {
     color: var(--fg-light);
 }
 
+/* Apresenta o saldo de pontos, o progresso visual, as recompensas e o histórico. */
 .loyalty-layout {
     display: grid;
     gap: 2rem;
@@ -836,6 +858,7 @@ h2 {
     color: var(--accent-dark);
 }
 
+/* Distingue a aba operacional ativa e organiza tickets, indicadores e auditoria. */
 .segmented {
     width: max-content;
     max-width: 100%;
@@ -915,6 +938,7 @@ h2 {
     font-style: normal;
 }
 
+/* Permite rolar a tabela de auditoria dentro do cartão em telas estreitas. */
 .audit-card {
     margin-top: 1rem;
     overflow-x: auto;
@@ -939,6 +963,7 @@ h2 {
     font-weight: 500;
 }
 
+/* Organiza a marca, os atalhos institucionais e a nota do protótipo no rodapé. */
 .site-footer {
     padding: 3.5rem 0 7rem;
     color: rgba(255, 255, 255, .78);
@@ -982,6 +1007,7 @@ h2 {
     font-size: .75rem;
 }
 
+/* Fixa as quatro rotas públicas abaixo do conteúdo nas telas menores. */
 .mobile-nav {
     position: fixed;
     inset: auto 0 0;
@@ -1013,6 +1039,7 @@ h2 {
     color: var(--accent-dark);
 }
 
+/* Posiciona o aviso de privacidade e acomoda suas duas ações. */
 .privacy-banner {
     position: fixed;
     inset: auto 1rem 4.8rem;
@@ -1044,6 +1071,7 @@ h2 {
     gap: .5rem;
 }
 
+/* Define variantes de botão para ações secundárias, compactas e textuais. */
 .button-secondary {
     color: var(--fg);
     background: transparent;
@@ -1075,6 +1103,7 @@ h2 {
     cursor: pointer;
 }
 
+/* Configura a camada do diálogo aberto, o painel com rolagem interna e o botão de fechar. */
 .modal {
     width: 100%;
     max-width: 100%;
@@ -1143,6 +1172,7 @@ h2 {
     font-size: .86rem;
 }
 
+/* Apresenta as unidades em sequência e destaca a unidade selecionada. */
 .unit-list {
     display: grid;
     gap: .75rem;
@@ -1179,6 +1209,7 @@ h2 {
     font-size: .75rem;
 }
 
+/* Organiza campos e rótulos, aplica foco visível e alinha as escolhas de consentimento. */
 .form-stack {
     display: grid;
     gap: 1rem;
@@ -1238,6 +1269,7 @@ h2 {
     accent-color: var(--accent);
 }
 
+/* Estiliza o resumo expansível com informações adicionais de privacidade. */
 details {
     padding: .85rem;
     border: 1px solid var(--border);
@@ -1254,6 +1286,7 @@ details p {
     font-size: .78rem;
 }
 
+/* Apresenta detalhes do produto, opções de personalização e controles de quantidade. */
 .product-modal {
     padding: 0;
     overflow: hidden;
@@ -1327,6 +1360,7 @@ details p {
     cursor: pointer;
 }
 
+/* Alinha a cesta na lateral e organiza as linhas editáveis e o resumo de valores. */
 .side-modal {
     padding: 0;
     place-items: stretch end !important;
@@ -1385,6 +1419,7 @@ details p {
     font-size: 1.1rem;
 }
 
+/* Estiliza o painel de compra, o indicador de etapas e os formulários de revisão. */
 .checkout-card {
     width: min(100%, 720px);
 }
@@ -1451,6 +1486,7 @@ details p {
     font-size: .83rem;
 }
 
+/* Diferencia os resultados de pagamento e exibe o indicador de processamento. */
 .payment-status {
     padding: 1.5rem;
     text-align: center;
@@ -1500,6 +1536,7 @@ details p {
     }
 }
 
+/* Organiza os detalhes do pedido e conecta as etapas da linha do tempo. */
 .order-card {
     padding: 1.5rem;
 }
@@ -1574,7 +1611,7 @@ details p {
     font-size: .75rem;
 }
 
-/* About */
+/* Define a abertura institucional e o cartão com a origem da rede. */
 .about-hero {
     padding: 4.5rem 0 3.5rem;
     border-bottom: 1px solid var(--border);
@@ -1631,6 +1668,7 @@ details p {
     color: var(--muted);
 }
 
+/* Organiza a narrativa e os cartões de valores da marca. */
 .story-section,
 .values-section {
     padding: 4.5rem 0;
@@ -1723,6 +1761,7 @@ details p {
     font-size: .86rem;
 }
 
+/* Destaca o encerramento da apresentação institucional e o retorno ao cardápio. */
 .about-closing {
     padding: 4rem 0;
     color: white;
@@ -1755,6 +1794,7 @@ details p {
 }
 
 @media (min-width: 700px) {
+    /* Distribui painéis, formulários, rodapé e conteúdo institucional em colunas em telas médias. */
     .mobile-unit-bar {
         display: none;
     }
@@ -1813,6 +1853,7 @@ details p {
 }
 
 @media (min-width: 1024px) {
+    /* No desktop, ativa o menu do cabeçalho e ajusta o espaço do rodapé e dos avisos. */
     .main-nav {
         display: flex;
     }
@@ -1834,6 +1875,7 @@ details p {
     }
 }
 
+/* Reserva espaço para a navegação fixa e posiciona cesta e avisos acima dela. */
 @media (max-width: 1023px) {
     body {
         padding-bottom: 62px;
@@ -1848,6 +1890,7 @@ details p {
     }
 }
 
+/* Compacta a identidade visual do cabeçalho e permite quebrar as ações de privacidade. */
 @media (max-width: 440px) {
     .brand small {
         display: none;
