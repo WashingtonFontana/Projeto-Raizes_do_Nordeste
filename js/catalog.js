@@ -1,8 +1,10 @@
+// Gerencia o cardápio por unidade, os filtros e a escolha de itens.
 import { products, units } from "./mocks.js";
 import { currentUnit, findProduct, isAvailable, persist, state } from "./store.js";
 import { $, closeDialog, money, openDialog, showToast } from "./interface-helpers.js";
 import { updateCart } from "./cart-checkout.js";
 
+// Atualiza os rótulos da unidade atual e avisa quais itens sairiam da cesta em cada troca.
 export function renderUnit() {
     const unit = currentUnit();
     $("#unitLabel").textContent = unit.name;
@@ -14,6 +16,7 @@ export function renderUnit() {
     }).join("");
 }
 
+// Troca a unidade, remove itens indisponíveis na cesta e atualiza o cardápio.
 export function selectUnit(id, renderAll) {
     const oldCount = state.cart.length;
     state.unitId = id;
@@ -26,11 +29,13 @@ export function selectUnit(id, renderAll) {
     showToast(removed ? `Unidade alterada. ${removed} item(ns) indisponível(is) foram removidos.` : "Unidade alterada. Cardápio atualizado.");
 }
 
+// Monta filtros sem duplicar categorias e sinaliza a opção ativa. 
 export function renderCategories() {
     const categories = ["Todos", ...new Set(products.map(product => product.category))];
     $("#categoryList").innerHTML = categories.map(category => `<button class="category-chip" type="button" data-category="${category}" aria-pressed="${state.category === category}">${category}</button>`).join("");
 }
 
+// Combina busca e categoria e exibe os produtos com a disponibilidade da unidade.
 export function renderProducts() {
     const filtered = products.filter(product => (state.category === "Todos" || product.category === state.category) && `${product.name} ${product.description}`.toLocaleLowerCase("pt-BR").includes(state.query));
     $("#productGrid").innerHTML = filtered.length ? filtered.map(product => {
@@ -39,6 +44,7 @@ export function renderProducts() {
     }).join("") : '<div class="empty-state"><h2>Nada por aqui</h2><p>Nenhum item combina com essa busca. Limpe o termo ou escolha outra categoria.</p><button class="button button-secondary" type="button" data-clear-search>Limpar busca</button></div>';
 }
 
+// Valida o produto escolhido, define a quantidade, abre o diálogo e a opção selecionada.
 export function openProduct(id) {
     const product = findProduct(id);
     if (!product || !isAvailable(id)) return;
@@ -49,12 +55,14 @@ export function openProduct(id) {
     openDialog("productDialog");
 }
 
+// Exibe a descrição, as opções e o preço correspondente à quantidade selecionada.
 export function renderProductDialog() {
     const product = findProduct(state.selectedProduct);
     if (!product) return;
     $("#productContent").innerHTML = `<div class="product-hero" role="img" aria-label="Representação de ${product.name}">${product.category.toUpperCase()}</div><div class="product-modal-body"><div class="modal-header"><div><div class="product-badges">${product.badges.map(badge => `<span class="tag">${badge}</span>`).join("")}</div><h2 id="productTitle">${product.name}</h2></div><button class="close-button" type="button" data-close="productDialog" aria-label="Fechar">×</button></div><p>${product.description}</p><fieldset class="option-group"><legend>Escolha uma opção</legend>${product.options.map((option, index) => `<label><span>${option}</span><input type="radio" name="productOption" value="${option}" ${index === 0 ? "checked" : ""}></label>`).join("")}</fieldset><div class="quantity-row"><strong>Quantidade</strong><div class="quantity-control"><button type="button" data-product-qty="-1" aria-label="Diminuir quantidade">−</button><b id="productQuantity">${state.selectedQuantity}</b><button type="button" data-product-qty="1" aria-label="Aumentar quantidade">+</button></div></div><button class="button button-primary full" type="button" data-confirm-product>Adicionar · ${money(product.price * state.selectedQuantity)}</button></div>`;
 }
 
+// Soma a quantidade com o mesmo produto e a opção cria uma nova linha.
 export function addSelectedProduct() {
     const id = state.selectedProduct;
     const option = state.selectedOption;

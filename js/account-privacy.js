@@ -1,6 +1,8 @@
+// Controla a conta simulada e as preferências de privacidade do usuário.
 import { persist, state } from ".store.js";
 import { $, closeDialog, openDialog, showToast } from "./interface-helpers.js";
 
+// Preenche o formulário com as escolhas salvas e abre o diálogo de privacidade.
 export function openPrivacy() {
     const form = $("#privacyForm");
     form.elements.personalization.checked = state.privacy.personalization;
@@ -8,6 +10,7 @@ export function openPrivacy() {
     openDialog("privacyDialog");
 }
 
+// Registra as duas opções de consentimento, fecha o diálogo e confirma a alteração
 export function sabePrivacy(form) {
     state.privacy = {
         decided: true,
@@ -20,10 +23,12 @@ export function sabePrivacy(form) {
     showToast("Preferências de privacidade salvas.");
 }
 
+// Exibe o primeiro nome do usuário identificado ou o convite para entrar.
 export function renderAuth() {
     $("#loginLabel").textContent = state.user ? state.user.name.split(" ")[0] : "Entrar";
 }
 
+// Alterna entre entrada e cadastro, ajustando os textos e a obrigatoriedade do nome.
 export function toggleAuthMode() {
     state.authMode = state.authMode === "login" ? "register" : "login";
     const registering = state.authMode === "register";

@@ -17,7 +17,9 @@
 </head>
 
 <body>
+    <!-- Atalho para mover o foco diretamente ao conteúdo principal. -->
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Cabeçalho com marca, unidade de retirada, navegação, conta e cesta. -->
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="#cardapio" data-view-link="menu" aria-label="Raízes do Nordeste — início"><span
@@ -38,12 +40,14 @@
                         id="cartCount">0</b></button></div>
         </div>
     </header>
+    <!-- Mostra a unidade atual e oferece a troca no layout móvel. -->
     <button class="mobile-unit-bar" id="unitPickerMobile" type="button" aria-haspopup="dialog"><span><small>Retirada
                 em</small><strong id="unitLabelMobile">Recife · Casa Amarela</strong></span><span
             aria-hidden="true">Alterar</span></button>
-
+    <!-- Mostra as telas que o roteador alterna com base em data-view. -->
     <main id="conteudo" tabindex="-1">
         <div class="app-view" data-view="menu">
+            <!-- Apresenta a proposta da loja e oferece um atalho para o cardápio. -->
             <section class="hero bg-pattern">
                 <div class="container hero-grid">
                     <div>
@@ -61,6 +65,7 @@
                     </aside>
                 </div>
             </section>
+            <!-- Reúne a busca e os contêineres preenchidos pelo módulo de catálogo. -->
             <section class="menu-section" id="cardapio">
                 <div class="container">
                     <div class="section-heading">
@@ -72,12 +77,14 @@
                                 id="searchInput" type="search" placeholder="Buscar no cardápio" autocomplete="off"><span
                                 aria-hidden="true">⌕</span></label>
                     </div>
+                    <!-- O JavaScript monta os filtros e os cartões. A grade anuncia suas atualizações. -->
                     <div class="category-list" id="categoryList" aria-label="Categorias do cardápio"></div>
                     <div class="product-grid" id="productGrid" aria-live="polite"></div>
                 </div>
             </section>
         </div>
 
+        <!-- Recebe o acompanhamento do pedido atual e sua linha do tempo. -->
         <section class="app-view page-section" data-view="orders" hidden>
             <div class="container narrow">
                 <div class="page-heading">
@@ -88,6 +95,7 @@
                 <div id="orderContent"></div>
             </div>
         </section>
+        <!-- Exibe o saldo de pontos e a área de resgate de recompensas. -->
         <section class="app-view page-section" data-view="loyalty" hidden>
             <div class="container">
                 <div class="page-heading">
@@ -107,6 +115,7 @@
                         <div class="reward-grid" id="rewardGrid"></div>
                     </div>
                 </div>
+                <!-- Mostra exemplos de movimentações de pontos. -->
                 <section class="history-card">
                     <h2 class="content-title">Histórico de pontos</h2>
                     <div class="history-list">
@@ -117,7 +126,9 @@
                 </section>
             </div>
         </section>
+        <!-- Apresenta a origem e os valores da rede Raízes do Nordeste. -->
         <section class="app-view about-view" data-view="about" hidden>
+            <!-- Abre a apresentação institucional com um destaque para Recife. -->
             <section class="about-hero bg-pattern">
                 <div class="container about-hero-grid">
                     <div>
@@ -136,6 +147,7 @@
                     </aside>
                 </div>
             </section>
+            <!-- Conta a trajetória da primeira unidade e a expansão da rede. -->
             <section class="story-section">
                 <div class="container story-grid">
                     <div class="story-marker" aria-hidden="true"><span>CAFÉ</span><span>CUSCUZ</span><span>AFETO</span>
@@ -159,6 +171,7 @@
                     </article>
                 </div>
             </section>
+            <!-- Organiza os valores da marca em cartões. -->
             <section class="values-section">
                 <div class="container">
                     <div class="section-intro">
@@ -190,6 +203,7 @@
                     </div>
                 </div>
             </section>
+            <!-- Encerramento da apresentação e oferece um caminho de volta ao cardápio. -->
             <section class="about-closing">
                 <div class="container closing-grid">
                     <div>
@@ -203,6 +217,7 @@
                 </div>
             </section>
         </section>
+        <!-- Abriga os painéis demonstrativos de cozinha e gerência. -->
         <section class="app-view page-section" data-view="operations" hidden>
             <div class="container">
                 <div class="page-heading">
@@ -219,6 +234,7 @@
         </section>
     </main>
 
+    <!-- Agrupa os atalhos institucionais, de privacidade e da demonstração operacional. -->
     <footer class="site-footer">
         <div class="container footer-grid">
             <div><a class="brand footer-brand" href="#cardapio" data-view-link="menu"><span class="brand-mark"
@@ -234,13 +250,16 @@
             </div>
         </div>
     </footer>
+    <!-- Repete as rotas públicas em uma barra inferior para telas menores. -->
     <nav class="mobile-nav" aria-label="Navegação móvel"><button type="button" data-view-link="menu"
             aria-current="page"><span aria-hidden="true">⌂</span>Cardápio</button><button type="button"
             data-view-link="orders"><span aria-hidden="true">≡</span>Pedidos</button><button type="button"
             data-view-link="loyalty"><span aria-hidden="true">☆</span>Fidelidade</button><button type="button"
             data-view-link="about"><span aria-hidden="true">R</span>Sobre</button></nav>
+    <!-- Atalho móvel que mostra a quantidade e o valor da cesta quando há itens. -->
     <div class="cart-dock" id="cartDock" hidden><button type="button" id="cartDockButton"><span><b id="cartDockCount">0
                     itens</b><small>Ver cesta</small></span><strong id="cartDockTotal">R$ 0,00</strong></button></div>
+    <!-- Oferece personalização das preferências ou escolha apenas do armazenamento essencial. -->
     <aside class="privacy-banner" id="privacyBanner" aria-label="Aviso de privacidade">
         <div><strong>Sua privacidade é ingrediente obrigatório.</strong>
             <p>Usamos armazenamento essencial para manter sua cesta. Personalização e comunicação são opcionais.</p>
@@ -249,6 +268,7 @@
                 class="button button-primary" type="button" id="privacyEssential">Usar só o essencial</button></div>
     </aside>
 
+    <!-- Diálogo para escolher a unidade a partir da lista montada pelo catálogo. -->
     <dialog class="modal" id="unitDialog" aria-labelledby="unitTitle">
         <form method="dialog" class="modal-card">
             <div class="modal-header">
@@ -261,6 +281,8 @@
             <div class="unit-list" id="unitList"></div>
         </form>
     </dialog>
+
+    <!-- Formulário reutilizado nos modos de entrada e cadastro simulados. -->
     <dialog class="modal" id="authDialog" aria-labelledby="authTitle">
         <form class="modal-card form-stack" id="authForm">
             <div class="modal-header">
@@ -280,9 +302,13 @@
                 id="recoverButton">Simular recuperação de acesso</button>
         </form>
     </dialog>
+
+    <!-- Recebe detalhes, opções e controles de quantidade do produto selecionado. -->
     <dialog class="modal" id="productDialog" aria-labelledby="productTitle">
         <div class="modal-card product-modal" id="productContent"></div>
     </dialog>
+
+    <!-- Exibe os itens editáveis da cesta e o caminho para finalizar a compra. -->
     <dialog class="modal side-modal" id="cartDialog" aria-labelledby="cartTitle">
         <div class="modal-card cart-panel">
             <div class="modal-header">
@@ -294,6 +320,8 @@
             <div id="cartContent"></div>
         </div>
     </dialog>
+
+    <!-- Mantém o indicador de etapas e recebe os formulários e retornos do pagamento. -->
     <dialog class="modal" id="checkoutDialog" aria-labelledby="checkoutTitle">
         <div class="modal-card checkout-card">
             <div class="modal-header">
@@ -308,6 +336,8 @@
             <div id="checkoutContent" aria-live="polite"></div>
         </div>
     </dialog>
+
+    <!-- Permite alterar ou revogar as escolhas de privacidade e apagar os dados locais. -->
     <dialog class="modal" id="privacyDialog" aria-labelledby="privacyTitle">
         <form class="modal-card form-stack" id="privacyForm">
             <div class="modal-header">
@@ -341,7 +371,10 @@
                 protótipo</button>
         </form>
     </dialog>
+    
+    <!-- Região de status para confirmações temporárias, anunciadas sem mover o foco. -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- Carrega o ponto de entrada que conecta a interface aos módulos da aplicação. -->
     <script type="module" src="js/main.js?v=7"></script>
 </body>
 
