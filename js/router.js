@@ -4,7 +4,7 @@ import { state } from "./store.js";
 import { $$ } from "./interface-helpers.js";
 import { updateCart } from "./cart-checkout.js";
 
-// Associa as telas aos fragmentos de URL usados nos links diretos.
+// Associa as telas da SPA aos fragmentos de URL usados nos links diretos.
 const routeByView = new Map([
   ["menu", "#/cardapio"],
   ["orders", "#/pedidos"],

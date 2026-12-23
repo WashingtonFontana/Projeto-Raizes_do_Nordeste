@@ -1,5 +1,5 @@
 // Controla a conta simulada e as preferências de privacidade do usuário.
-import { persist, state } from ".store.js";
+import { persist, state } from "./store.js";
 import { $, closeDialog, openDialog, showToast } from "./interface-helpers.js";
 
 // Preenche o formulário com as escolhas salvas e abre o diálogo de privacidade.
@@ -11,7 +11,7 @@ export function openPrivacy() {
 }
 
 // Registra as duas opções de consentimento, fecha o diálogo e confirma a alteração
-export function sabePrivacy(form) {
+export function savePrivacy(form) {
     state.privacy = {
         decided: true,
         personalization: form.elements.personalization.checked,

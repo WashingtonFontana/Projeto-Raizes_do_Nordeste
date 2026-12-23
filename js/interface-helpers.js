@@ -2,7 +2,7 @@
 export const $ = selector => document.querySelector(selector);
 // Retorna todos os elementos que correspondem ao seletor em um array.
 export const $$ = selector => [...document.querySelectorAll(selector)];
-// Formata um valor numérico na moeda do REAL.
+// Formata um valor numérico em reais no padrão brasileiro.
 export const money = value => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 // Exibe um aviso temporário e reinicia o prazo de exibição quando chega outra mensagem.
@@ -25,4 +25,3 @@ export function closeDialog(id) {
   const dialog = document.getElementById(id);
   if (dialog?.open) dialog.close();
 }
-

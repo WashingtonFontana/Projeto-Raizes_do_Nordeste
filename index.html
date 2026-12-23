@@ -44,8 +44,9 @@
     <button class="mobile-unit-bar" id="unitPickerMobile" type="button" aria-haspopup="dialog"><span><small>Retirada
                 em</small><strong id="unitLabelMobile">Recife · Casa Amarela</strong></span><span
             aria-hidden="true">Alterar</span></button>
+
     <!-- Mostra as telas que o roteador alterna com base em data-view. -->
-    <main id="conteudo" tabindex="-1">
+    <main id="contindex=" -1">
         <div class="app-view" data-view="menu">
             <!-- Apresenta a proposta da loja e oferece um atalho para o cardápio. -->
             <section class="hero bg-pattern">
@@ -203,7 +204,7 @@
                     </div>
                 </div>
             </section>
-            <!-- Encerramento da apresentação e oferece um caminho de volta ao cardápio. -->
+            <!-- Encerra a apresentação e oferece um caminho de volta ao cardápio. -->
             <section class="about-closing">
                 <div class="container closing-grid">
                     <div>
@@ -224,11 +225,13 @@
                     <p class="eyebrow">AMBIENTE OPERACIONAL CONCEITUAL</p>
                     <h1 class="page-title">Uma operação, uma visão</h1>
                     <p>Fila da cozinha, indicadores e auditoria simulados. Em produção, o acesso seria restrito a
-                        colaboradores autorizados.</p>
+                        colaboradores
+                        autorizados.</p>
                 </div>
                 <div class="segmented" role="tablist" aria-label="Visão operacional"><button type="button" role="tab"
                         aria-selected="true" data-ops-tab="kitchen">Cozinha</button><button type="button" role="tab"
                         aria-selected="false" data-ops-tab="manager">Gerência</button></div>
+                <!-- Recebe o conteúdo da aba selecionada no painel operacional. -->
                 <div id="operationsContent"></div>
             </div>
         </section>
@@ -244,7 +247,8 @@
             <div><strong>Conheça</strong><button type="button" data-view-link="about">Nossa história</button><button
                     type="button" id="privacyButton">Privacidade e consentimento</button></div>
             <div>
-                <p class="footer-note">Protótipo acadêmico. Dados e pagamentos são simulados.</p>
+                <p class="footer-note">Desenvolvido por Washington Fontana Netto.</p>
+                <div class="footer-note">Protótipo acadêmico. Dados e pagamentos são simulados.</div>
                 <a id="operationsAccess" href="#/operacao" data-view-link="operations">Acesso operacional —
                     demonstração</a>
             </div>
@@ -281,7 +285,6 @@
             <div class="unit-list" id="unitList"></div>
         </form>
     </dialog>
-
     <!-- Formulário reutilizado nos modos de entrada e cadastro simulados. -->
     <dialog class="modal" id="authDialog" aria-labelledby="authTitle">
         <form class="modal-card form-stack" id="authForm">
@@ -302,12 +305,10 @@
                 id="recoverButton">Simular recuperação de acesso</button>
         </form>
     </dialog>
-
     <!-- Recebe detalhes, opções e controles de quantidade do produto selecionado. -->
     <dialog class="modal" id="productDialog" aria-labelledby="productTitle">
         <div class="modal-card product-modal" id="productContent"></div>
     </dialog>
-
     <!-- Exibe os itens editáveis da cesta e o caminho para finalizar a compra. -->
     <dialog class="modal side-modal" id="cartDialog" aria-labelledby="cartTitle">
         <div class="modal-card cart-panel">
@@ -320,7 +321,6 @@
             <div id="cartContent"></div>
         </div>
     </dialog>
-
     <!-- Mantém o indicador de etapas e recebe os formulários e retornos do pagamento. -->
     <dialog class="modal" id="checkoutDialog" aria-labelledby="checkoutTitle">
         <div class="modal-card checkout-card">
@@ -336,7 +336,6 @@
             <div id="checkoutContent" aria-live="polite"></div>
         </div>
     </dialog>
-
     <!-- Permite alterar ou revogar as escolhas de privacidade e apagar os dados locais. -->
     <dialog class="modal" id="privacyDialog" aria-labelledby="privacyTitle">
         <form class="modal-card form-stack" id="privacyForm">
@@ -361,17 +360,13 @@
                         Desmarcado por padrão.</small></span><input type="checkbox" name="marketing"></label>
             <details>
                 <summary>Como tratamos os dados</summary>
-                <p>Coletamos apenas os dados demonstrativos necessários. Este protótipo não envia informações a
-                    terceiros; dados
-                    locais podem ser removidos a qualquer momento. Em produção, acessos sensíveis devem ser auditados e
-                    dados
-                    analíticos anonimizados.</p>
+                <p>Coletamos apenas os dados demonstrativos necessários. Dados locais podem ser removidos a qualquer
+                    momento e acessos sensíveis devem ser auditados e dados analíticos anonimizados.</p>
             </details><button class="button button-primary full" type="submit">Salvar preferências</button><button
                 class="button button-secondary full" type="button" id="clearDataButton">Apagar dados locais do
                 protótipo</button>
         </form>
     </dialog>
-    
     <!-- Região de status para confirmações temporárias, anunciadas sem mover o foco. -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <!-- Carrega o ponto de entrada que conecta a interface aos módulos da aplicação. -->
